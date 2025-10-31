@@ -42,10 +42,10 @@ local function CreateGUI()
     local main = Instance.new("Frame")
     main.Name = "MainContainer"
     main.Parent = screen
-    main.BackgroundColor3 = Color3.fromRGB(0, 0, 0) -- Черная тема
+    main.BackgroundColor3 = Color3.fromRGB(50, 50, 50) -- Серая тема
     main.BorderSizePixel = 0
     main.Position = UDim2.new(0.6, 0, 0.3, 0)
-    main.Size = UDim2.new(0, 400, 0, 500) -- Увеличил высоту для новых функций
+    main.Size = UDim2.new(0, 400, 0, 500)
     main.Active = true
     main.Draggable = true
     
@@ -53,23 +53,24 @@ local function CreateGUI()
     corner.CornerRadius = UDim.new(0, 12)
     corner.Parent = main
     
-    -- Большая квадратная кнопка MVH - СГЛАЖЕННАЯ
+    -- Большая квадратная кнопка MVH 128x128 - СГЛАЖЕННАЯ
     local compactBtn = Instance.new("TextButton")
     compactBtn.Name = "CompactButton"
     compactBtn.Parent = screen
-    compactBtn.BackgroundColor3 = Color3.fromRGB(20, 20, 20) -- Темно-серая кнопка
+    compactBtn.BackgroundColor3 = Color3.fromRGB(0, 0, 0) -- Черная кнопка
     compactBtn.BorderSizePixel = 0
     compactBtn.Position = UDim2.new(0, 10, 0, 10)
-    compactBtn.Size = UDim2.new(0, 80, 0, 80)
+    compactBtn.Size = UDim2.new(0, 128, 0, 128) -- 128x128
     compactBtn.Visible = false
     compactBtn.ZIndex = 10
     compactBtn.Font = Enum.Font.GothamBlack
     compactBtn.Text = "MVH"
     compactBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    compactBtn.TextSize = 24
-    compactBtn.TextScaled = true
+    compactBtn.TextSize = 36 -- Большой размер текста
+    compactBtn.TextScaled = false
+    compactBtn.TextWrapped = true
     compactBtn.Active = true
-    compactBtn.Draggable = true
+    compactBtn.Draggable = true -- Можно двигать
     
     local compactCorner = Instance.new("UICorner")
     compactCorner.CornerRadius = UDim.new(0, 12)
@@ -79,7 +80,7 @@ local function CreateGUI()
     local controlPanel = Instance.new("Frame")
     controlPanel.Name = "ControlPanel"
     controlPanel.Parent = main
-    controlPanel.BackgroundColor3 = Color3.fromRGB(30, 30, 30) -- Темно-серая панель
+    controlPanel.BackgroundColor3 = Color3.fromRGB(70, 70, 70) -- Серая панель
     controlPanel.BorderSizePixel = 0
     controlPanel.Size = UDim2.new(1, 0, 0, 25)
     
@@ -134,7 +135,7 @@ local function CreateGUI()
     local title = Instance.new("TextLabel")
     title.Name = "Header"
     title.Parent = main
-    title.BackgroundColor3 = Color3.fromRGB(40, 40, 40) -- Темно-серый заголовок
+    title.BackgroundColor3 = Color3.fromRGB(60, 60, 60) -- Серый заголовок
     title.Position = UDim2.new(0, 0, 0, 25)
     title.Size = UDim2.new(1, 0, 0, 40)
     title.Font = Enum.Font.GothamBold
@@ -147,16 +148,16 @@ local function CreateGUI()
     titleCorner.Parent = title
     
     -- Кнопки вкладок - СГЛАЖЕННЫЕ
-    local tabs = {"Игрок", "Визуал", "Полёт", "Цвета"}
+    local tabs = {"Игрок", "Визуал", "Полёт"} -- Убрана вкладка Цвета
     local tabButtons = {}
     
     for i, tabName in ipairs(tabs) do
         local btn = Instance.new("TextButton")
         btn.Name = tabName
         btn.Parent = main
-        btn.BackgroundColor3 = i == 1 and Color3.fromRGB(60, 60, 60) or Color3.fromRGB(30, 30, 30) -- Темные вкладки
-        btn.Position = UDim2.new((i-1)/4, 0, 0, 65)
-        btn.Size = UDim2.new(1/4, 0, 0, 30)
+        btn.BackgroundColor3 = i == 1 and Color3.fromRGB(80, 80, 80) or Color3.fromRGB(60, 60, 60) -- Серые вкладки
+        btn.Position = UDim2.new((i-1)/3, 0, 0, 65)
+        btn.Size = UDim2.new(1/3, 0, 0, 30)
         btn.Font = Enum.Font.Gotham
         btn.Text = tabName
         btn.TextColor3 = i == 1 and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(200, 200, 200)
@@ -187,7 +188,7 @@ local function CreateGUI()
     -- NoClip - СГЛАЖЕННЫЙ
     local noclipFrame = Instance.new("Frame")
     noclipFrame.Parent = playerTab
-    noclipFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40) -- Темный фон
+    noclipFrame.BackgroundColor3 = Color3.fromRGB(70, 70, 70) -- Серый фон
     noclipFrame.Position = UDim2.new(0.05, 0, 0.05, 0)
     noclipFrame.Size = UDim2.new(0.9, 0, 0, 70)
     
@@ -212,7 +213,7 @@ local function CreateGUI()
     -- Скорость - СГЛАЖЕННАЯ С ПОЛЗУНКОМ
     local speedFrame = Instance.new("Frame")
     speedFrame.Parent = playerTab
-    speedFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40) -- Темный фон
+    speedFrame.BackgroundColor3 = Color3.fromRGB(70, 70, 70) -- Серый фон
     speedFrame.Position = UDim2.new(0.05, 0, 0.25, 0)
     speedFrame.Size = UDim2.new(0.9, 0, 0, 80)
     
@@ -234,7 +235,7 @@ local function CreateGUI()
     -- Ползунок скорости
     local speedSliderFrame = Instance.new("Frame")
     speedSliderFrame.Parent = speedFrame
-    speedSliderFrame.BackgroundColor3 = Color3.fromRGB(60, 60, 60) -- Темный ползунок
+    speedSliderFrame.BackgroundColor3 = Color3.fromRGB(90, 90, 90) -- Серый ползунок
     speedSliderFrame.Position = UDim2.new(0.05, 0, 0.5, 0)
     speedSliderFrame.Size = UDim2.new(0.7, 0, 0, 15)
     
@@ -280,7 +281,7 @@ local function CreateGUI()
     -- Прыжок - СГЛАЖЕННЫЙ С ПОЛЗУНКОМ
     local jumpFrame = Instance.new("Frame")
     jumpFrame.Parent = playerTab
-    jumpFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40) -- Темный фон
+    jumpFrame.BackgroundColor3 = Color3.fromRGB(70, 70, 70) -- Серый фон
     jumpFrame.Position = UDim2.new(0.05, 0, 0.55, 0)
     jumpFrame.Size = UDim2.new(0.9, 0, 0, 80)
     
@@ -302,7 +303,7 @@ local function CreateGUI()
     -- Ползунок прыжка
     local jumpSliderFrame = Instance.new("Frame")
     jumpSliderFrame.Parent = jumpFrame
-    jumpSliderFrame.BackgroundColor3 = Color3.fromRGB(60, 60, 60) -- Темный ползунок
+    jumpSliderFrame.BackgroundColor3 = Color3.fromRGB(90, 90, 90) -- Серый ползунок
     jumpSliderFrame.Position = UDim2.new(0.05, 0, 0.5, 0)
     jumpSliderFrame.Size = UDim2.new(0.7, 0, 0, 15)
     
@@ -356,7 +357,7 @@ local function CreateGUI()
     -- ESP - СГЛАЖЕННЫЙ
     local espFrame = Instance.new("Frame")
     espFrame.Parent = visualTab
-    espFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40) -- Темный фон
+    espFrame.BackgroundColor3 = Color3.fromRGB(70, 70, 70) -- Серый фон
     espFrame.Position = UDim2.new(0.05, 0, 0.05, 0)
     espFrame.Size = UDim2.new(0.9, 0, 0, 70)
     
@@ -381,7 +382,7 @@ local function CreateGUI()
     -- Музыка - СГЛАЖЕННАЯ
     local musicFrame = Instance.new("Frame")
     musicFrame.Parent = visualTab
-    musicFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40) -- Темный фон
+    musicFrame.BackgroundColor3 = Color3.fromRGB(70, 70, 70) -- Серый фон
     musicFrame.Position = UDim2.new(0.05, 0, 0.25, 0)
     musicFrame.Size = UDim2.new(0.9, 0, 0, 120)
     
@@ -417,7 +418,7 @@ local function CreateGUI()
     
     local musicIdBox = Instance.new("TextBox")
     musicIdBox.Parent = musicFrame
-    musicIdBox.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+    musicIdBox.BackgroundColor3 = Color3.fromRGB(90, 90, 90)
     musicIdBox.Position = UDim2.new(0.05, 0, 0.8, 0)
     musicIdBox.Size = UDim2.new(0.9, 0, 0, 25)
     musicIdBox.Font = Enum.Font.Gotham
@@ -454,7 +455,7 @@ local function CreateGUI()
     -- Полёт - СГЛАЖЕННЫЙ
     local flyToggleFrame = Instance.new("Frame")
     flyToggleFrame.Parent = flyTab
-    flyToggleFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40) -- Темный фон
+    flyToggleFrame.BackgroundColor3 = Color3.fromRGB(70, 70, 70) -- Серый фон
     flyToggleFrame.Position = UDim2.new(0.05, 0, 0.05, 0)
     flyToggleFrame.Size = UDim2.new(0.9, 0, 0, 70)
     
@@ -479,7 +480,7 @@ local function CreateGUI()
     -- Скорость полёта - СГЛАЖЕННАЯ С ПОЛЗУНКОМ
     local flySpeedFrame = Instance.new("Frame")
     flySpeedFrame.Parent = flyTab
-    flySpeedFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40) -- Темный фон
+    flySpeedFrame.BackgroundColor3 = Color3.fromRGB(70, 70, 70) -- Серый фон
     flySpeedFrame.Position = UDim2.new(0.05, 0, 0.3, 0)
     flySpeedFrame.Size = UDim2.new(0.9, 0, 0, 80)
     
@@ -501,7 +502,7 @@ local function CreateGUI()
     -- Ползунок скорости полёта
     local flySpeedSliderFrame = Instance.new("Frame")
     flySpeedSliderFrame.Parent = flySpeedFrame
-    flySpeedSliderFrame.BackgroundColor3 = Color3.fromRGB(60, 60, 60) -- Темный ползунок
+    flySpeedSliderFrame.BackgroundColor3 = Color3.fromRGB(90, 90, 90) -- Серый ползунок
     flySpeedSliderFrame.Position = UDim2.new(0.05, 0, 0.5, 0)
     flySpeedSliderFrame.Size = UDim2.new(0.7, 0, 0, 15)
     
@@ -555,53 +556,6 @@ local function CreateGUI()
     flyInfo.TextSize = 11
     flyInfo.TextWrapped = true
     flyInfo.TextXAlignment = Enum.TextXAlignment.Left
-    
-    -- Вкладка Цвета
-    local colorsTab = Instance.new("Frame")
-    colorsTab.Name = "ColorsTab"
-    colorsTab.Parent = content
-    colorsTab.BackgroundTransparency = 1
-    colorsTab.Size = UDim2.new(1, 0, 1, 0)
-    colorsTab.Visible = false
-    
-    -- Фрейм цветов - СГЛАЖЕННЫЙ
-    local colorsFrame = Instance.new("Frame")
-    colorsFrame.Parent = colorsTab
-    colorsFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40) -- Темный фон
-    colorsFrame.Position = UDim2.new(0.05, 0, 0.05, 0)
-    colorsFrame.Size = UDim2.new(0.9, 0, 0, 200)
-    
-    local colorsCorner = Instance.new("UICorner")
-    colorsCorner.CornerRadius = UDim.new(0, 10)
-    colorsCorner.Parent = colorsFrame
-    
-    local colorButtons = {
-        {"Синий", Color3.fromRGB(70, 130, 200)},
-        {"Зеленый", Color3.fromRGB(60, 180, 75)},
-        {"Розовый", Color3.fromRGB(255, 105, 180)},
-        {"Красный", Color3.fromRGB(220, 60, 60)},
-        {"Голубой", Color3.fromRGB(70, 200, 200)},
-        {"Черный", Color3.fromRGB(0, 0, 0)},
-        {"Белый", Color3.fromRGB(255, 255, 255)},
-        {"Серый", Color3.fromRGB(120, 120, 120)}
-    }
-    
-    for i, colorData in ipairs(colorButtons) do
-        local name, color = colorData[1], colorData[2]
-        local btn = Instance.new("TextButton")
-        btn.Parent = colorsFrame
-        btn.BackgroundColor3 = color
-        btn.Position = UDim2.new(0.05 + ((i-1) % 2) * 0.45, 0, 0.05 + math.floor((i-1)/2) * 0.15, 0)
-        btn.Size = UDim2.new(0.4, 0, 0, 35)
-        btn.Font = Enum.Font.Gotham
-        btn.Text = name
-        btn.TextColor3 = color.r < 0.5 and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(0, 0, 0)
-        btn.TextSize = 11
-        
-        local btnCorner = Instance.new("UICorner")
-        btnCorner.CornerRadius = UDim.new(0, 8)
-        btnCorner.Parent = btn
-    end
     
     -- Информация о горячих клавишах
     local hotkeyInfo = Instance.new("TextLabel")
@@ -938,7 +892,6 @@ local function CreateGUI()
             playerTab.Visible = false
             visualTab.Visible = false
             flyTab.Visible = false
-            colorsTab.Visible = false
             
             -- Показываем выбранную вкладку
             if tabName == "Игрок" then
@@ -947,17 +900,15 @@ local function CreateGUI()
                 visualTab.Visible = true
             elseif tabName == "Полёт" then
                 flyTab.Visible = true
-            elseif tabName == "Цвета" then
-                colorsTab.Visible = true
             end
             
             -- Обновляем цвета кнопок вкладок
             for name, tabBtn in pairs(tabButtons) do
                 if name == tabName then
-                    tabBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+                    tabBtn.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
                     tabBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
                 else
-                    tabBtn.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+                    tabBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
                     tabBtn.TextColor3 = Color3.fromRGB(200, 200, 200)
                 end
             end
@@ -972,7 +923,7 @@ local function CreateGUI()
     minimizeBtn.MouseButton1Click:Connect(function()
         _state.menuVisible = false
         main.Visible = false
-        compactBtn.Visible = true
+        compactBtn.Visible = true -- Показываем компактную кнопку
     end)
 
     expandBtn.MouseButton1Click:Connect(function()
@@ -990,7 +941,7 @@ local function CreateGUI()
     compactBtn.MouseButton1Click:Connect(function()
         _state.menuVisible = true
         main.Visible = true
-        compactBtn.Visible = false
+        compactBtn.Visible = false -- Скрываем компактную кнопку
     end)
 
     -- Горячие клавиши
@@ -1000,11 +951,11 @@ local function CreateGUI()
         if input.KeyCode == Enum.KeyCode.RightControl then
             _state.menuVisible = not _state.menuVisible
             main.Visible = _state.menuVisible
-            compactBtn.Visible = not _state.menuVisible
+            compactBtn.Visible = not _state.menuVisible -- Переключаем видимость кнопки
         elseif input.KeyCode == Enum.KeyCode.RightShift then
             _state.menuVisible = false
             main.Visible = false
-            compactBtn.Visible = true
+            compactBtn.Visible = true -- Показываем компактную кнопку
         elseif input.KeyCode == Enum.KeyCode.Insert then
             if _state.menuExpanded then
                 main.Size = UDim2.new(0, 400, 0, 100)
